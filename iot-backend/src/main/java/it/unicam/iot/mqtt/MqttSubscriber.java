@@ -5,6 +5,7 @@ import it.unicam.iot.models.SensorData;
 import it.unicam.iot.persistence.MongoDBManager;
 import it.unicam.iot.websocket.DataWebSocketServer;
 import org.eclipse.paho.client.mqttv3.*;
+import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
 public class MqttSubscriber implements MqttCallbackExtended {
 
@@ -25,7 +26,7 @@ public class MqttSubscriber implements MqttCallbackExtended {
     }
 
     public void connect() throws MqttException {
-        client = new MqttClient(BROKER_URL, CLIENT_ID);
+        client = new MqttClient(BROKER_URL, CLIENT_ID, new MemoryPersistence());
 
         MqttConnectOptions options = new MqttConnectOptions();
         options.setUserName(USERNAME);

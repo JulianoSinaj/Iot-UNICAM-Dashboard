@@ -343,12 +343,11 @@ Per un deployment in produzione:
 
 ### 11.1 Logging
 
-- **Backend**: output su stdout/stderr (`System.out`, `System.err`) per connessioni MQTT/WebSocket, errori di parsing, errori di persistenza.
-- **Frontend**: `console.warn` per errori WebSocket e parse JSON.
+- **Backend**: nessun output su stdout; per il debug usare un profiler o breakpoint.
+- **Frontend**: nessun output su console in produzione.
 
 ### 11.2 Debugging
 
-- Verificare connessione MongoDB: `MongoDBManager.getInstance().printSensorLogsSummary1()` (main di test).
 - Verificare endpoint REST: `curl http://localhost:7070/api/hierarchy`, `curl "http://localhost:7070/api/history/LA1-01?range=30m"`.
 - Verificare WebSocket: strumenti come `wscat` su `ws://localhost:8080`.
 

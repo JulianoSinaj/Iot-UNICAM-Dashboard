@@ -22,7 +22,6 @@ public class Main {
             });
         });
 
-        // Seed the database with the sample University hierarchy.
         MongoDBClient mongoDBClient = MongoDBClient.getInstance();
         mongoDBClient.insertSampleUniversity();
 
@@ -111,16 +110,15 @@ public class Main {
 
     private static void onServerStarted() {
         System.out.println("Javalin REST API started on port 7070");
-
         DataWebSocketServer wsServer = new DataWebSocketServer(8080);
         wsServer.start();
 
         try {
             MqttSubscriber subscriber = new MqttSubscriber(wsServer);
             subscriber.connect();
-            System.out.println("MQTT listener started. WebSocket at ws://localhost:8080");
+            System.out.println("MQTT connected. WebSocket at ws://localhost:8080");
         } catch (MqttException e) {
-            System.err.println("Failed to start MQTT subscriber: " + e.getMessage());
+            System.err.println("MQTT connection failed: " + e.getMessage());
         }
     }
 }

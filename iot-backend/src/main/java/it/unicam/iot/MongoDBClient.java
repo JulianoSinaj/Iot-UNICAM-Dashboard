@@ -86,13 +86,11 @@ public final class MongoDBClient {
      * - Polo B Informatica: Piano 1 (B1, LB1)
      */
     public University createSampleUniversity() {
-        // Polo A Informatica - Piano 1 (real sensor IDs)
         Room la1 = createRoomWithDeviceIds("LA1", Arrays.asList("LA1-01", "LA1-02"));
         Room aa1 = createRoomWithDeviceIds("AA1", Arrays.asList("AA1-01", "AA1-02"));
         Room teamLab = createRoomWithDeviceIds("TeamLab", Arrays.asList("TeamLab-01", "TeamLab-02"));
         Floor poloAPiano1 = new Floor(1, "https://example.com/maps/polo-a-piano1.png", Arrays.asList(la1, aa1, teamLab));
 
-        // Polo A Informatica - Piano 2 (real offices and meeting rooms)
         Room stanzaCulmone = createRoomWithDeviceIds("Stanza Culmone", Arrays.asList("StanzaCulmone"));
         Room salaRiunioni = createRoomWithDeviceIds("Sala Riunioni", Arrays.asList("SalaRiunioni"));
         Room stanzaDocente = createRoomWithDeviceIds("Stanza Docente", Arrays.asList("StanzaDocente"));
@@ -102,7 +100,6 @@ public final class MongoDBClient {
 
         Building poloA = new Building("Polo A Informatica", Arrays.asList(poloAPiano1, poloAPiano2));
 
-        // Polo B Informatica - Piano 1 (real classrooms)
         Room b1 = createRoomWithDeviceIds("B1", Arrays.asList("B1-01", "B1-03"));
         Room lb1 = createRoomWithDeviceIds("LB1", Arrays.asList("LB1-01"));
         Floor poloBPiano1 = new Floor(1, "/assets/images/polo-b/polo-b.png", Arrays.asList(b1, lb1));

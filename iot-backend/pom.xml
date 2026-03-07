@@ -14,7 +14,6 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- Library versions -->
         <javalin.version>6.0.0</javalin.version>
         <mongodb.driver.version>5.1.0</mongodb.driver.version>
         <paho.mqtt.version>1.2.5</paho.mqtt.version>
@@ -24,42 +23,36 @@
     </properties>
 
     <dependencies>
-        <!-- Javalin: lightweight web framework -->
         <dependency>
             <groupId>io.javalin</groupId>
             <artifactId>javalin</artifactId>
             <version>${javalin.version}</version>
         </dependency>
 
-        <!-- MongoDB Java Driver (sync) -->
         <dependency>
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver-sync</artifactId>
             <version>${mongodb.driver.version}</version>
         </dependency>
 
-        <!-- Eclipse Paho MQTT client -->
         <dependency>
             <groupId>org.eclipse.paho</groupId>
             <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
             <version>${paho.mqtt.version}</version>
         </dependency>
 
-        <!-- Gson for JSON processing -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>${gson.version}</version>
         </dependency>
 
-        <!-- Jackson for MQTT payload deserialization -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
 
-        <!-- Java-WebSocket for real-time MQTT broadcast -->
         <dependency>
             <groupId>org.java-websocket</groupId>
             <artifactId>Java-WebSocket</artifactId>
@@ -69,7 +62,6 @@
 
     <build>
         <plugins>
-            <!-- Run main class with: mvn exec:java -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -78,7 +70,6 @@
                     <mainClass>it.unicam.iot.Main</mainClass>
                 </configuration>
             </plugin>
-            <!-- Ensure compilation with the specified Java version -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>

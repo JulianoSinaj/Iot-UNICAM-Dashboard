@@ -1,9 +1,0 @@
-it\unicam\iot\MongoDBClient.class
-it\unicam\iot\models\Device.class
-it\unicam\iot\models\Floor.class
-it\unicam\iot\models\Room.class
-it\unicam\iot\persistence\MongoDBManager.class
-it\unicam\iot\models\University.class
-it\unicam\iot\websocket\DataWebSocketServer.class
-it\unicam\iot\models\Building.class
-it\unicam\iot\models\SensorData.class

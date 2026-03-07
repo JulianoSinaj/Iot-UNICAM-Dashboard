@@ -17,7 +17,6 @@ import static com.mongodb.client.model.Filters.and;
 import static com.mongodb.client.model.Filters.eq;
 import static com.mongodb.client.model.Filters.gte;
 import static com.mongodb.client.model.Sorts.ascending;
-import static com.mongodb.client.model.Sorts.descending;
 
 /**
  * Manages MongoDB connection and persistence for sensor data.
@@ -74,8 +73,7 @@ public final class MongoDBManager {
 
         try {
             getCollection().insertOne(doc);
-        } catch (Exception e) {
-            System.err.println("Failed to persist sensor data: " + e.getMessage());
+        } catch (Exception _e) {
         }
     }
 
@@ -95,7 +93,7 @@ public final class MongoDBManager {
                 .limit(2000)) {
             Map<String, Object> map = new LinkedHashMap<>();
             for (String key : doc.keySet()) {
-                if ("_id".equals(key)) continue; // skip BSON ObjectId for clean JSON
+                if ("_id".equals(key)) continue;
                 Object val = doc.get(key);
                 if (val instanceof Date) {
                     map.put(key, iso.format((Date) val));
@@ -106,40 +104,6 @@ public final class MongoDBManager {
             result.add(map);
         }
         return result;
-    }
-
-    /**
-     * Test method: prints total document count and last 5 entries to the console.
-     */
-    public void printSensorLogsSummary1() {
-        try {
-            long count = getCollection().countDocuments();
-            System.out.println("=== sensor_logs summary ===");
-            System.out.println("Total documents: " + count);
-
-            var lastFive = getCollection()
-                    .find()
-                    .sort(descending("collected_at"))
-                    .limit(5);
-
-            System.out.println("\nLast 5 entries:");
-            int i = 1;
-            for (Document doc : lastFive) {
-                System.out.println("  " + i + ". " + doc.toJson());
-                i++;
-            }
-            System.out.println("===========================");
-        } catch (Exception e) {
-            System.err.println("Failed to print sensor logs summary: " + e.getMessage());
-        }
-    }
-
-    /**
-     * Run with: mvn exec:java
-     * -Dexec.mainClass="it.unicam.iot.persistence.MongoDBManager"
-     */
-    public static void main(String[] args) {
-        MongoDBManager.getInstance().printSensorLogsSummary1();
     }
 
     public void close() {

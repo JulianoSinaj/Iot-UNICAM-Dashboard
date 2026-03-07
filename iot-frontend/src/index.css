@@ -22,7 +22,6 @@ body {
   width: 100%;
 }
 
-/* Sidebar 20%, Dashboard 80% */
 .app .sidebar {
   flex: 0 0 20%;
   min-width: 200px;

@@ -46,7 +46,6 @@ public class MqttSubscriber implements MqttCallbackExtended {
         if (client != null && client.isConnected()) {
             client.disconnect();
             client.close();
-            System.out.println("MQTT Subscriber disconnected.");
         }
     }
 
@@ -61,7 +60,6 @@ public class MqttSubscriber implements MqttCallbackExtended {
             boolean isBuffered = topic.endsWith("/buffered");
 
             MongoDBManager.getInstance().saveSensorData(sensorData, isBuffered);
-
             System.out.println("New data received: [" + sensorData.getDeviceId() + "]");
             if (webSocketServer != null) {
                 webSocketServer.broadcast(payload);
@@ -90,6 +88,5 @@ public class MqttSubscriber implements MqttCallbackExtended {
 
     @Override
     public void deliveryComplete(IMqttDeliveryToken token) {
-        // Not used for subscriber
     }
 }

@@ -26,21 +26,6 @@ const TIME_RANGES = {
   '24h': { label: 'Last 24h', minutes: 1440, points: 96 },
 }
 
-function generateTimeSeries(baseValue, variance, rangeKey = '30m') {
-  const config = TIME_RANGES[rangeKey] || TIME_RANGES['30m']
-  const { minutes, points } = config
-  const intervalMs = (minutes * 60 * 1000) / (points - 1)
-  const now = new Date()
-  return Array.from({ length: points }, (_, i) => {
-    const t = new Date(now - (points - i - 1) * intervalMs)
-    const v = baseValue + (Math.random() - 0.5) * variance
-    return {
-      time: t.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-      value: Math.round(v * 10) / 10,
-    }
-  })
-}
-
 function LiveChart({ title, unit, data, color, glass = false, timeRange, onTimeRangeChange, isMultiSensor, sensorCount = 0, supported = true }) {
   const textStroke = glass ? '#e6edf3' : '#8b949e'
   const gridStroke = glass ? 'rgba(255,255,255,0.15)' : '#30363d'
@@ -187,7 +172,7 @@ function historyToChartData(history, valueKey, formatter = (v) => v, fallbackKey
         _ts: new Date(d.collected_at).getTime(),
       }
     })
-    .sort((a, b) => a._ts - b._ts) // oldest first
+    .sort((a, b) => a._ts - b._ts)
     .map(({ _ts, ...rest }) => rest)
 }
 
@@ -449,11 +434,10 @@ function Dashboard({ selectedItem, university }) {
         if (humidityAvg != null) push(setHumidityData, humidityAvg, getMaxPoints(hr), getDeviceValues('humidity'))
         if (co2Avg != null) push(setCo2Data, co2Avg, getMaxPoints(cr), getDeviceValues('co2'))
         if (lightAvg != null) push(setLightData, lightAvg, getMaxPoints(lr), getDeviceValues('light'))
-      } catch (e) {
-        console.warn('WebSocket parse error:', e)
+      } catch (_e) {
       }
     }
-    ws.onerror = () => console.warn('WebSocket error')
+    ws.onerror = () => {}
     return () => ws.close()
   }, [hasAssetSelected])
 

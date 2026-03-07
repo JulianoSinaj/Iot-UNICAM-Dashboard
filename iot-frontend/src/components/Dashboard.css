@@ -64,13 +64,11 @@
   color: #8b949e;
 }
 
-/* Top image section - fixed height, smooth transition */
 .dashboard-top-image {
   padding: 1.5rem 2rem;
   flex-shrink: 0;
 }
 
-/* Sensor details header: logo + sub-header when a sensor/device is selected (replaces floor map) */
 .dashboard-sensor-details-header {
   display: flex;
   flex-direction: column;
@@ -93,7 +91,6 @@
   display: block;
 }
 
-/* Room photo: specific room image when a room is selected (replaces floor map) */
 .dashboard-room-photo-container {
   display: flex;
   justify-content: center;
@@ -121,7 +118,6 @@
   justify-content: center;
 }
 
-/* Auto-width container for 2D floor plan maps - no dark bars, fits image */
 .top-image-container.map-container {
   width: fit-content;
   max-width: 100%;
@@ -138,7 +134,6 @@
   transition: opacity 0.35s ease-in-out;
 }
 
-/* Floor plan maps (2D) - never crop or stretch, applies to all buildings/floors */
 .map-image {
   object-fit: contain;
   max-height: 300px;
@@ -392,7 +387,6 @@
   color: rgba(255, 255, 255, 0.4);
 }
 
-/* Landing view when no asset selected */
 .dashboard-landing {
   flex: 1;
   display: flex;
@@ -427,7 +421,6 @@
   to { opacity: 1; transform: translateY(-5%); }
 }
 
-/* Fade-in for Map and Charts */
 .dashboard-content {
   flex: 1;
   display: flex;
@@ -447,7 +440,6 @@
   }
 }
 
-/* Glassmorphism building view */
 .dashboard-building-glass {
   flex: 1;
   min-height: 0;

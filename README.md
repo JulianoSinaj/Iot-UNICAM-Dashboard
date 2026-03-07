@@ -1,4 +1,4 @@
-# IoT UNICAM Dashboard — Documentazione Tecnica
+# IoT UNICAM Dashboard
 
 **Sistema di monitoraggio ambientale in tempo reale per l'Università di Camerino**
 

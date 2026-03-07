@@ -1,4 +1,4 @@
-# IoT UNICAM Dashboard
+# Piattaforma di gestione dei dispositivi IoT con comunicazione MQTT, mappatura dinamica dei dispositivi e monitoraggio del sistema
 
 **Sistema di monitoraggio ambientale in tempo reale per l'Università di Camerino**
 

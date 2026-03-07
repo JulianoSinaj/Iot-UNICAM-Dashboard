@@ -1,0 +1,103 @@
+      .sidebar {
+  width: 20%;
+  min-width: 200px;
+  background: #161b22;
+  border-right: 1px solid #30363d;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #30363d;
+  flex-shrink: 0;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.sidebar-subtitle {
+  display: block;
+  font-size: 0.8rem;
+  color: #8b949e;
+  margin-top: 0.25rem;
+}
+
+.sidebar-empty {
+  padding: 1.5rem;
+  color: #8b949e;
+  font-size: 0.9rem;
+}
+
+.sidebar-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.tree-node {
+  margin: 0;
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 1.25rem;
+  background: none;
+  border: none;
+  color: #e6edf3;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.tree-item:hover {
+  background: #21262d;
+}
+
+.tree-item.selected {
+  background: #238636;
+  color: #fff;
+}
+
+.tree-item.indent-1 {
+  padding-left: 2rem;
+}
+
+.tree-item.indent-2 {
+  padding-left: 2.5rem;
+  font-size: 0.9rem;
+}
+
+.tree-item.indent-3 {
+  padding-left: 3.25rem;
+  font-size: 0.85rem;
+}
+
+.tree-chevron {
+  width: 1.2rem;
+  margin-right: 0.25rem;
+  font-size: 0.75rem;
+  color: #8b949e;
+  flex-shrink: 0;
+}
+
+.tree-item.selected .tree-chevron {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tree-children {
+  margin: 0;
+}
+
+.tree-icon {
+  margin-right: 0.4rem;
+  font-size: 0.6rem;
+  color: #58a6ff;
+}

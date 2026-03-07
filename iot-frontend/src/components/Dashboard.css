@@ -1,0 +1,522 @@
+.dashboard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+}
+
+.dashboard-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #30363d;
+  flex-shrink: 0;
+}
+
+.dashboard-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #8b949e;
+}
+
+.live-indicator.live {
+  color: #3fb950;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #484f58;
+  transition: background 0.2s;
+}
+
+.live-indicator.live .live-dot {
+  background: #3fb950;
+  box-shadow: 0 0 6px rgba(63, 185, 80, 0.6);
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.dashboard-floor-building {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #8b949e;
+}
+
+.dashboard-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #8b949e;
+}
+
+/* Top image section - fixed height, smooth transition */
+.dashboard-top-image {
+  padding: 1.5rem 2rem;
+  flex-shrink: 0;
+}
+
+/* Sensor details header: logo + sub-header when a sensor/device is selected (replaces floor map) */
+.dashboard-sensor-details-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.dashboard-sensor-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.dashboard-sensor-logo {
+  height: 280px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Room photo: specific room image when a room is selected (replaces floor map) */
+.dashboard-room-photo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.dashboard-room-photo {
+  max-height: 280px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.top-image-container {
+  height: 300px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Auto-width container for 2D floor plan maps - no dark bars, fits image */
+.top-image-container.map-container {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: transparent;
+  border: 1px solid #30363d;
+}
+
+.top-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease-in-out;
+}
+
+/* Floor plan maps (2D) - never crop or stretch, applies to all buildings/floors */
+.map-image {
+  object-fit: contain;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
+
+.top-image-container.map-container .map-image {
+  max-width: 100%;
+}
+
+.top-image.exterior-img,
+.top-image.floor-map-img {
+  animation: imageFadeIn 0.4s ease-out;
+}
+
+@keyframes imageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.top-image-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8b949e;
+}
+
+.top-image-fallback.hidden {
+  display: none;
+}
+
+.top-image-fallback .map-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.top-image-fallback p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.top-image-fallback .map-hint {
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+.charts-section {
+  padding: 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.charts-context {
+  grid-column: 1 / -1;
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.charts-loading {
+  grid-column: 1 / -1;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #8b949e;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.charts-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #30363d;
+  border-top-color: #58a6ff;
+  border-radius: 50%;
+  animation: charts-spin 0.7s linear infinite;
+}
+
+@keyframes charts-spin {
+  to { transform: rotate(360deg); }
+}
+
+.charts-loading.glass-loading {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.charts-error {
+  grid-column: 1 / -1;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #f85149;
+}
+
+.charts-error.glass-error {
+  color: rgba(248, 81, 73, 0.95);
+}
+
+@media (max-width: 900px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.chart-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+}
+
+.chart-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chart-badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.chart-badge-multi-sensor {
+  color: #58a6ff;
+  background: rgba(88, 166, 255, 0.15);
+  border: 1px solid rgba(88, 166, 255, 0.35);
+}
+
+.chart-card-glass .chart-badge-multi-sensor {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(88, 166, 255, 0.25);
+  border-color: rgba(88, 166, 255, 0.4);
+}
+
+.chart-header-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chart-average {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #8b949e;
+}
+
+.chart-card h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.chart-time-range-select {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #e6edf3;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.chart-time-range-select:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.chart-time-range-select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.chart-card-glass .chart-time-range-select {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.chart-card-glass .chart-time-range-select:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.chart-card-glass .chart-time-range-select option {
+  background: #161b22;
+  color: #e6edf3;
+}
+
+.chart-container {
+  min-height: 140px;
+  height: 140px;
+  width: 100%;
+}
+
+.chart-card-glass .chart-container {
+  min-height: 240px;
+  height: 240px;
+}
+
+.chart-container-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.chart-card-glass .chart-container-message {
+  min-height: 240px;
+}
+
+.chart-empty-message {
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6e7681;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.chart-empty-message--unsupported {
+  color: #484f58;
+}
+
+.chart-card-glass .chart-empty-message {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.chart-card-glass .chart-empty-message--unsupported {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Landing view when no asset selected */
+.dashboard-landing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transform: translateY(-5%); 
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.landing-logo {
+  width: 50%; 
+  max-width: 450px; 
+  height: auto;
+  object-fit: contain;
+  opacity: 0.85; 
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.05));
+}
+
+.landing-text {
+  margin: 2rem 0 0;
+  font-size: 1.1rem; 
+  font-weight: 500;
+  color: #8b949e;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(0px); }
+  to { opacity: 1; transform: translateY(-5%); }
+}
+
+/* Fade-in for Map and Charts */
+.dashboard-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-content.fade-in {
+  animation: dashboardFadeIn 0.4s ease-out forwards;
+}
+
+@keyframes dashboardFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Glassmorphism building view */
+.dashboard-building-glass {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.building-glass-bg {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.building-glass-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+}
+
+.building-glass-content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.building-monitoring-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
+.building-glass-charts {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 1.5rem 1.5rem 0;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 900px) {
+  .building-glass-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card-glass {
+  background: transparent !important;
+  border: none !important;
+  min-height: 300px;
+}
+
+.chart-card-glass h4 {
+  color: #e6edf3 !important;
+  font-weight: 500;
+}

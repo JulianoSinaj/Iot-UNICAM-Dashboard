@@ -23,7 +23,10 @@ import java.util.List;
  */
 public final class MongoDBClient {
 
-    private static final String DEFAULT_CONNECTION_STRING = "mongodb://localhost:27017";
+    private static final String DEFAULT_CONNECTION_STRING =
+            System.getenv("MONGO_URL") != null
+                    ? System.getenv("MONGO_URL")
+                    : "mongodb://localhost:27017";
     private static final String DEFAULT_DATABASE_NAME = "iot_unicam_dashboard";
     private static final String UNIVERSITIES_COLLECTION = "universities";
 

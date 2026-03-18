@@ -24,7 +24,10 @@ import static com.mongodb.client.model.Sorts.ascending;
  */
 public final class MongoDBManager {
 
-    private static final String CONNECTION_STRING = "mongodb://localhost:27017";
+    private static final String CONNECTION_STRING =
+            System.getenv("MONGO_URL") != null
+                    ? System.getenv("MONGO_URL")
+                    : "mongodb://localhost:27017";
     private static final String DATABASE_NAME = "unicam_iot";
     private static final String COLLECTION_NAME = "sensor_logs";
 

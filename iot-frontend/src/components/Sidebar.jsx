@@ -25,9 +25,8 @@ function Sidebar({ university, selectedItem, onSelect }) {
     setExpanded((prev) => {
       const next = !prev.buildings[bldIdx]
       return {
-        buildings: { [bldIdx]: next },
-        floors: {},
-        rooms: {},
+        ...prev,
+        buildings: { ...prev.buildings, [bldIdx]: next },
       }
     })
   }
@@ -38,8 +37,7 @@ function Sidebar({ university, selectedItem, onSelect }) {
       const next = !prev.floors[key]
       return {
         ...prev,
-        floors: { [key]: next },
-        rooms: {},
+        floors: { ...prev.floors, [key]: next },
       }
     })
   }

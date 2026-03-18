@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  db:
+    image: mongo:7.0
+    container_name: iot-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: iot-backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      # Used by MongoDBClient and MongoDBManager via MONGO_URL env var
+      - MONGO_URL=mongodb://db:27017
+    ports:
+      - "7070:7070"
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./iot-frontend
+    container_name: iot-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo-data:
+
